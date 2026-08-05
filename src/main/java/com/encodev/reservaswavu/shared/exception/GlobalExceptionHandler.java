@@ -55,4 +55,15 @@ public class GlobalExceptionHandler {
         );
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(error);
     }
+
+    @ExceptionHandler(org.springframework.dao.DataIntegrityViolationException.class)
+    public ResponseEntity<ErrorResponse> handleDataIntegrity(Exception ex) {
+        ErrorResponse error = new ErrorResponse(
+                LocalDateTime.now(),
+                HttpStatus.CONFLICT.value(),
+                "Conflicto de datos",
+                "La operación no pudo completarse porque entra en conflicto con datos existentes"
+        );
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(error);
+    }
 }
